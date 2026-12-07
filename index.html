@@ -61,6 +61,25 @@ nav.sec button[aria-current=true]{border-bottom-color:var(--red);color:var(--red
 .cd{position:absolute;top:14px;right:14px;background:var(--hl);color:#111;font-weight:700;font-size:14px;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .kick{margin:0;color:var(--red);font-weight:700;font-size:14px}
 .lead .kick{margin-top:18px}
+.car{position:relative;container-type:inline-size}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.cbtn{position:absolute;top:calc(100cqw * 9 / 32);transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.93);color:#111;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.28);transition:background .15s,transform .15s}
+.cbtn:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.cbtn.prev{left:12px}.cbtn.next{right:12px}
+.cbar{position:absolute;left:0;right:0;top:calc(100cqw * 9 / 16 - 54px);height:54px;z-index:2;display:flex;align-items:flex-end;gap:10px;padding:0 12px 11px 14px;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.45));border-radius:0 0 3px 3px}
+.segs{flex:1;display:flex;gap:5px}
+.seg{flex:1;min-width:0;height:24px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;pointer-events:auto}
+.seg b{display:block;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.38);overflow:hidden}
+.seg i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.seg.done i{transform:scaleX(1)}
+.seg.on i{animation:fill 7s linear forwards}
+.car.paused .seg.on i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.cpause{pointer-events:auto;flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.93);color:#111;display:grid;place-items:center;cursor:pointer}
+.cpause .i{width:14px;height:14px}
+@media(hover:none){.cbtn{display:none}}
 .hl{display:block;font-size:clamp(34px,4.8vw,60px);font-weight:800;letter-spacing:-.025em;margin:8px 0 12px;cursor:pointer;background:none;border:0;padding:0;text-align:left;font-family:var(--serif);line-height:1.02}
 .hl:hover,.tt:hover,.top h3 button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .deck{font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.42;color:var(--mute);margin:0 0 14px;max-width:62ch}
@@ -163,7 +182,7 @@ dialog::backdrop{background:rgba(8,8,8,.6)}
 html{scroll-padding-top:60px}
 @media(min-width:960px){.tops{grid-template-columns:repeat(4,minmax(0,1fr))}.front{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0}.lead{padding-right:36px}.rail{padding-left:32px;border-left:1px solid var(--line)}.agg{grid-template-columns:minmax(0,1fr) 300px;gap:44px}.side{position:sticky;top:70px;align-self:start}}
 @media(max-width:600px){.tops{gap:22px 16px}.top h3 button{font-size:19px}.top p.m{font-size:13px}.lead .acts .btn{padding:0 14px}.util .ub span{display:none}.util .ub{padding:0 12px}.logo{margin:14px 0 12px}.dateline{font-size:13px}.ev{grid-template-columns:minmax(0,1fr) auto}.ev .t{grid-column:1/-1;padding-top:0}.ev .t:empty{display:none}.tt{font-size:20px}.ev.p3 .tt{font-size:25px}dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0}.dtx{padding:18px 18px calc(22px + env(safe-area-inset-bottom))}.facts div{grid-template-columns:64px minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.ub.spin svg{animation:none}#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.seg.on i{animation:none;transform:scaleX(1)}.cpause{display:none}.cbtn{transition:none}.ub.spin svg{animation:none}#toast{transition:none}}
 </style>
 </head>
 <body>
@@ -238,6 +257,10 @@ const IC={
  cal:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
  pin:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
  tag:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+ prev:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ next:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+ pause:'<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+ play:'<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
  star:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
  share:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
  map:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>',
@@ -329,13 +352,64 @@ function renderMast(o){
  $$('[data-view]').forEach(b=>{if(b.closest('nav'))b.setAttribute('aria-current',b.dataset.view===S.view)});
 }
 function renderLead(o){
- const L=nextBig(o,1)[0]||o.out.find(x=>(x.e.porte||1)>=2)||o.out[0];
- if(!L){$('#lead').innerHTML=DATA?'<p class="none">Nenhum evento marcado por enquanto.</p>':'<div class="pic"></div>';return null}
- const{e,d}=L;
- $('#lead').innerHTML=`<button class="pic" ${open(e,d)} aria-label="Ver detalhes de ${esc(e.titulo)}">${poster(e,d)}<span class="cd">${falta(d)}</span></button>
+ let sl=nextBig(o,8);
+ if(sl.length<4){const seen=new Set(sl.map(x=>x.e.id));for(const x of o.out){if((x.e.porte||1)===2&&!seen.has(x.e.id)){seen.add(x.e.id);sl.push(x);if(sl.length>=4)break}}}
+ if(!sl.length&&o.out[0])sl=[o.out[0]];
+ if(!sl.length){CAR.sig='';CAR.n=0;$('#lead').innerHTML=DATA?'<p class="none">Nenhum evento marcado por enquanto.</p>':'<div class="pic"></div>';return []}
+ const ids=sl.map(x=>x.e.id),sig=key(today())+'|'+sl.map(x=>x.e.id+'@'+x.d+'@'+(x.e.hora||'')).join('|')+'|'+(DATA&&DATA.atualizado||'');
+ if(sig===CAR.sig&&$('#track')){syncSaved($('#lead'));return ids}
+ CAR.sig=sig;CAR.n=sl.length;if(CAR.i>=CAR.n)CAR.i=0;
+ const many=sl.length>1;
+ const slide=({e,d},k)=>`<div class="slide"${many?` role="group" aria-roledescription="destaque" aria-label="${k+1} de ${sl.length}"`:''}><button class="pic" ${open(e,d)} aria-label="Ver detalhes de ${esc(e.titulo)}">${poster(e,d)}<span class="cd">${falta(d)}</span></button>
  <p class="kick">${kick(e)}</p><h2><button class="hl" ${open(e,d)}>${esc(e.titulo)}</button></h2>${e.obs?`<p class="deck">${esc(e.obs)}</p>`:''}
- <ul class="facts1"><li>${IC.cal}<span>${when(e,d)}</span></li><li>${IC.pin}<span>${where(e)}</span></li>${e.preco?`<li>${IC.tag}<span>${esc(e.preco)}</span></li>`:''}</ul>${acts(e,d,true)}`;
- return e.id;
+ <ul class="facts1"><li>${IC.cal}<span>${when(e,d)}</span></li><li>${IC.pin}<span>${where(e)}</span></li>${e.preco?`<li>${IC.tag}<span>${esc(e.preco)}</span></li>`:''}</ul>${acts(e,d,true)}</div>`;
+ const ctl=many?`<button class="cbtn prev" data-car="-1" aria-label="Destaque anterior">${IC.prev}</button><button class="cbtn next" data-car="1" aria-label="Próximo destaque">${IC.next}</button><div class="cbar"><div class="segs">${sl.map((x,k)=>`<button class="seg" data-go="${k}" aria-label="Destaque ${k+1}: ${esc(x.e.titulo)}"><b><i></i></b></button>`).join('')}</div><button class="cpause" data-pause aria-label="Pausar a troca automática">${IC.pause}</button></div>`:'';
+ $('#lead').innerHTML=`<div class="car" id="car"${many?' aria-roledescription="carrossel" aria-label="Grandes eventos"':''}><div class="track" id="track">${sl.map(slide).join('')}</div>${ctl}</div>`;
+ carInit();
+ return ids;
+}
+function syncSaved(root){root.querySelectorAll('[data-save]').forEach(b=>{const on=SAVED.has(b.dataset.save);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(b.classList.contains('ic')){b.setAttribute('aria-label',on?'Tirar dos salvos':'Salvar');b.title=on?'Salvo':'Salvar'}})}
+/* Carrossel dos grandes eventos: passa sozinho a cada 7 s (a barrinha mostra o tempo), para com o mouse em cima, com o teclado, com o detalhe aberto ou fora da tela */
+const CAR={i:0,n:0,sig:'',hold:{}};
+let carIO;
+const carHeld=()=>Object.values(CAR.hold).some(Boolean);
+function hold(k,v){CAR.hold[k]=v;const c=$('#car');if(c)c.classList.toggle('paused',carHeld())}
+function carMark(){
+ const c=$('#car');if(!c)return;
+ c.querySelectorAll('.slide').forEach((x,k)=>{x.inert=CAR.n>1&&k!==CAR.i});
+ c.querySelectorAll('.seg').forEach((b,k)=>{b.classList.remove('on');b.classList.toggle('done',k<CAR.i);b.setAttribute('aria-current',k===CAR.i)});
+ const on=c.querySelectorAll('.seg')[CAR.i];if(on){void on.offsetWidth;on.classList.add('on')}
+}
+function carGo(i){
+ const tr=$('#track');if(!tr||CAR.n<2)return;
+ CAR.i=(i%CAR.n+CAR.n)%CAR.n;
+ tr.scrollTo({left:CAR.i*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ carMark();
+}
+function carInit(){
+ const c=$('#car'),tr=$('#track');if(!c)return;
+ CAR.hold.hover=CAR.hold.focus=CAR.hold.touch=false;
+ tr.scrollLeft=CAR.i*tr.clientWidth;carMark();
+ if(carIO)carIO.disconnect();
+ if(CAR.n<2)return;
+ const pb=c.querySelector('[data-pause]');
+ const setPb=()=>{pb.innerHTML=CAR.hold.user?IC.play:IC.pause;pb.setAttribute('aria-label',CAR.hold.user?'Continuar a troca automática':'Pausar a troca automática')};
+ setPb();hold('user',CAR.hold.user);
+ let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(i!==CAR.i&&i>=0&&i<CAR.n){CAR.i=i;carMark()}},90)},{passive:true});
+ c.addEventListener('click',ev=>{const b=ev.target.closest('[data-car],[data-go],[data-pause]');if(!b)return;
+  if(b.dataset.car)carGo(CAR.i+Number(b.dataset.car));
+  else if(b.dataset.go!==undefined)carGo(Number(b.dataset.go));
+  else{hold('user',!CAR.hold.user);setPb()}});
+ c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold('hover',true)});
+ c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hold('hover',false)});
+ c.addEventListener('focusin',e=>hold('focus',e.target.matches(':focus-visible')));
+ c.addEventListener('focusout',e=>{if(!c.contains(e.relatedTarget))hold('focus',false)});
+ c.addEventListener('touchstart',()=>hold('touch',true),{passive:true});
+ c.addEventListener('touchend',()=>hold('touch',false),{passive:true});
+ c.addEventListener('touchcancel',()=>hold('touch',false),{passive:true});
+ c.addEventListener('animationend',e=>{if(e.animationName==='fill')carGo(CAR.i+1)});
+ c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){carGo(CAR.i+1);e.preventDefault()}else if(e.key==='ArrowLeft'){carGo(CAR.i-1);e.preventDefault()}});
+ if('IntersectionObserver' in window){carIO=new IntersectionObserver(en=>hold('off',!en[0].isIntersecting),{threshold:.35});carIO.observe(c)}
 }
 function acts(e,d,full){
  const on=SAVED.has(e.id),tix=/ingress|sympla|eventim|ticket|bilhet|q2|bileto|agoraingressos|feverup|blueticket|guiche/i.test(e.link||'');
@@ -349,9 +423,12 @@ function renderRail(o,skip){
  nw.sort((a,b)=>String(b.e.add).localeCompare(String(a.e.add))||(b.e.porte||1)-(a.e.porte||1));
  $('#rail').innerHTML=DATA?`<section><h3>${soon.length?'Hoje e amanhã':'Nos próximos dias'}</h3>${list.length?list.map(ri).join(''):'<p class="empty">Nada marcado.</p>'}</section>${nw.length?`<section><h3>Chegou na agenda</h3>${nw.slice(0,5).map(x=>`<button class="ri" ${open(x.e,x.d)}><span class="t">${fmt(x.d)}</span><span><h4>${esc(x.e.titulo)}</h4><p>${esc(x.e.cidade||'')}</p></span></button>`).join('')}</section>`:''}`:'';
 }
-function renderTops(o,leadId){
- const t=nextBig(o,4,leadId?[leadId]:[]);
- if(t.length<4){const seen=new Set([leadId,...t.map(x=>x.e.id)]);for(const x of o.out){if((x.e.porte||1)===2&&!seen.has(x.e.id)){seen.add(x.e.id);t.push(x);if(t.length>=4)break}}}
+function renderTops(o,skip){
+ skip=skip||[];
+ const t=nextBig(o,4,skip);
+ if(t.length<4){const seen=new Set([...skip,...t.map(x=>x.e.id)]),cats=new Set(t.map(x=>x.e.cat)),m=o.out.filter(x=>(x.e.porte||1)===2);
+  for(const pass of[0,1])for(const x of m){if(t.length>=4)break;if(seen.has(x.e.id)||(!pass&&cats.has(x.e.cat)))continue;seen.add(x.e.id);cats.add(x.e.cat);t.push(x)}
+  t.sort((a,b)=>a.d.localeCompare(b.d))}
  $('#tops').innerHTML=t.map(({e,d})=>`<article class="top"><button class="pic" ${open(e,d)} aria-label="Ver detalhes de ${esc(e.titulo)}">${poster(e,d)}</button><p class="kick">${kick(e)}</p><h3><button ${open(e,d)}>${esc(e.titulo)}</button></h3><p class="m">${cap(longD(d))}${e.hora?', '+esc(e.hora):''} · ${rel(d)}</p></article>`).join('');
 }
 function renderLive(o){
@@ -398,6 +475,7 @@ async function share(e,d){
  window.open('https://wa.me/?text='+encodeURIComponent(text+'\n\nVi na Agenda da Região: '+url),'_blank','noopener');
 }
 function detail(e,d){
+ hold('dlg',true);
  const on=SAVED.has(e.id),dd=multi(e)?`${cap(longD(e.data))} a ${longD(e.fim)}`:when(e,d)+(diff(d)>=0?` <span style="color:var(--red);font-weight:700">· ${rel(d)}</span>`:'');
  const extra=Array.isArray(e.datas)&&e.datas.length?`<div><dt>Datas</dt><dd>${[e.data,...e.datas].map(fmt).join(', ')}</dd></div>`:'';
  const tix=/ingress|sympla|eventim|ticket|bilhet|q2|bileto|agoraingressos|feverup|blueticket|guiche/i.test(e.link||'');
@@ -445,7 +523,9 @@ async function load(manual){
  }finally{loading=false;$('#refresh').classList.remove('spin');render()}
 }
 $('#refresh').addEventListener('click',()=>load(true));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastFetch>30*60e3)load(false)});
+$('#dlg').addEventListener('close',()=>hold('dlg',false));
+addEventListener('resize',()=>{const tr=$('#track');if(tr)tr.scrollLeft=CAR.i*tr.clientWidth});
+document.addEventListener('visibilitychange',()=>{hold('hidden',document.hidden);if(document.visibilityState==='visible'&&Date.now()-lastFetch>30*60e3)load(false)});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#inst').hidden=false});
 $('#inst').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#inst').hidden=true});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
