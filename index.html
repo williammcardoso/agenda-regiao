@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda da Região</title>
+<meta name="description" content="Shows, festas e eventos em Itapira, Mogi Mirim, Mogi Guaçu, Circuito das Águas e Campinas, atualizados todo dia.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agenda da Região">
+<meta property="og:description" content="Shows, festas e eventos em Itapira e região, atualizados todo dia.">
+<meta property="og:image" content="https://williammcardoso.github.io/agenda-regiao/og.png">
+<meta property="og:url" content="https://williammcardoso.github.io/agenda-regiao/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500..800;1,6..72,500..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE premium regional newspaper, culture section: confident, calm, dense
+   IDEA the front page of a "Roteiro" supplement: nameplate, lead story, secondary headlines, listings
+   PICTURE a printed poster generated for each event (category colours, giant date, halftone)
+   COLOUR white paper and black ink, one headline red, highlighter yellow for "Novo"; a black band for bar shows
+   TYPE Newsreader (display + headlines) + Inter (interface)
+   LAYOUT nameplate; lead 2/3 with rail 1/3; four headlines; black live-music band; listings with side column; phone stacks in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#111111,#f2efe9);--mute:light-dark(#5d5853,#a8a29b);--line:light-dark(#e5e1db,#2b2927);--soft:light-dark(#f5f3ef,#171719);--red:light-dark(#d4241a,#ff5446);--hl:#ffe14d;--serif:Newsreader,Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.06;letter-spacing:-.015em;margin:0;text-wrap:balance}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none}
+.util{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:max(12px,env(safe-area-inset-top))}
+.loc{font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.ua{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ub{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.ub:hover{border-color:var(--ink)}
+.ub b{color:var(--red)}
+.ub.spin svg{animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.logo{text-align:center;font-size:clamp(46px,9.2vw,112px);font-weight:800;letter-spacing:-.045em;line-height:.92;margin:18px 0 14px}
+.logo a{text-decoration:none}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:9px 0;font-size:14px}
+#stat{font-weight:700}
+nav.sec{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sec .w{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.sec .w::-webkit-scrollbar{display:none}
+nav.sec button{flex:none;height:50px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+nav.sec button[aria-current=true]{border-bottom-color:var(--red);color:var(--red)}
+.front{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;padding-top:26px;padding-bottom:30px}
+.pic{position:relative;display:block;width:100%;border:0;padding:0;background:var(--soft);cursor:pointer;border-radius:3px;overflow:hidden;aspect-ratio:16/9}
+.pic svg{display:block;width:100%;height:100%}
+.cd{position:absolute;top:14px;right:14px;background:var(--hl);color:#111;font-weight:700;font-size:14px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.kick{margin:0;color:var(--red);font-weight:700;font-size:14px}
+.lead .kick{margin-top:18px}
+.hl{display:block;font-size:clamp(34px,4.8vw,60px);font-weight:800;letter-spacing:-.025em;margin:8px 0 12px;cursor:pointer;background:none;border:0;padding:0;text-align:left;font-family:var(--serif);line-height:1.02}
+.hl:hover,.tt:hover,.top h3 button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.deck{font-family:var(--serif);font-size:clamp(18px,1.6vw,21px);line-height:1.42;color:var(--mute);margin:0 0 14px;max-width:62ch}
+.facts1{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;font-size:15px}
+.facts1 li{display:flex;gap:8px;align-items:flex-start}
+.facts1 svg{margin-top:2px;color:var(--red)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ic{width:46px;padding:0}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn.on svg{fill:currentColor}
+.rail h3,.side h3{font-size:24px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.rail section+section{margin-top:28px}
+.ri{display:grid;grid-template-columns:54px minmax(0,1fr);gap:2px 12px;padding:12px 0;border:0;border-bottom:1px solid var(--line);cursor:pointer;background:none;text-align:left;width:100%}
+.ri:hover h4{text-decoration:underline}
+.ri .t{color:var(--red);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;padding-top:2px}
+.ri h4{font-size:18px}
+.ri p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);font-size:15px;padding:12px 0}
+.tops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-top:24px;padding-bottom:36px;border-top:3px double var(--ink)}
+.tops:empty{display:none}
+.top .pic{aspect-ratio:4/3}
+.top .kick{margin-top:12px}
+.top h3 button{all:unset;cursor:pointer;font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.1;display:block;margin-top:5px}
+.top p.m{margin:7px 0 0;font-size:14px;color:var(--mute)}
+.live{background:#111;color:#f3f0ea;padding:36px 0 40px}
+.live .sh{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:18px}
+.live h2{font-size:clamp(30px,3.6vw,44px)}
+.live .sh p{margin:0;color:#b6b0a8;font-size:15px}
+.live .sh button{margin-left:auto;background:none;border:1.5px solid #555;color:#f3f0ea;border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.lrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:#444 transparent}
+.lc{flex:0 0 min(290px,80%);scroll-snap-align:start;border:1px solid #333;border-radius:4px;padding:18px 16px;display:flex;flex-direction:column;gap:6px;text-align:left;background:#191919;color:inherit;cursor:pointer}
+.lc:hover{border-color:#777}
+.lc .when{color:#ff6b4f;font-weight:700;font-size:14px}
+.lc h3{font-size:23px;color:#fff}
+.lc p{margin:0;color:#b6b0a8;font-size:14px}
+.ag{padding-top:40px;padding-bottom:56px}
+.agh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;border-top:3px solid var(--ink);padding-top:14px}
+.agh h2{font-size:clamp(32px,3.8vw,46px)}
+.agh span{color:var(--mute);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;padding:0 15px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sel{min-height:46px;border:1.5px solid var(--line);border-radius:999px;padding:0 40px 0 16px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;appearance:none;-webkit-appearance:none;font-size:16px;font-weight:600;cursor:pointer}
+.srch{flex:1 1 240px;display:flex;align-items:center;gap:8px;min-height:46px;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg)}
+.srch:focus-within{border-color:var(--ink)}
+.srch svg{color:var(--mute)}
+.srch input{border:0;outline:0;background:transparent;width:100%;font-size:16px;height:44px}
+.agg{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.day{padding-top:24px}
+.day h3{font-size:27px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.day h3 small{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--red);letter-spacing:0}
+.ev{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red);padding-top:3px;font-size:15px;white-space:nowrap}
+.ev .k{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--mute)}
+.tt{all:unset;cursor:pointer;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.15;display:block}
+.tt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ev.p3 .tt{font-size:28px;font-weight:800}
+.ev.p1 .tt{font-size:18px}
+.ev .pl{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}
+.tg{font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--soft);white-space:nowrap}
+.tg.new{background:var(--hl);color:#111}
+.tg.big{background:var(--red);color:#fff}
+.tg.free{border:1.5px solid var(--ink);background:transparent}
+.tg.warn{border:1px dashed var(--mute);background:transparent;color:var(--mute)}
+.sv{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
+.sv:hover{border-color:var(--ink)}
+.sv.on{background:var(--red);border-color:var(--red);color:#fff}
+.sv.on svg{fill:currentColor}
+.side .sc{padding:14px 0;border-bottom:1px solid var(--line)}
+.side .sc button{all:unset;cursor:pointer;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.2}
+.side .sc p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.none{padding:30px 0;font-size:17px}
+.none p{margin:0 0 14px}
+footer{background:var(--soft);padding:42px 0 calc(42px + env(safe-area-inset-bottom))}
+footer .fg{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+footer h3{font-size:23px;margin-bottom:8px}
+footer p{margin:0 0 10px;font-size:15px;color:var(--mute);max-width:60ch}
+footer .lg{font-family:var(--serif);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px}
+dialog{border:0;padding:0;width:min(760px,calc(100% - 32px));max-height:min(92vh,920px);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden}
+dialog::backdrop{background:rgba(8,8,8,.6)}
+.dl{position:relative;overflow:auto;max-height:min(92vh,920px)}
+.dl .pic{aspect-ratio:16/8;border-radius:0;cursor:default}
+.dtx{padding:20px 24px 26px}
+.dtx h2{font-size:clamp(30px,4.4vw,44px);font-weight:800;margin:6px 0 16px;letter-spacing:-.02em}
+.facts{margin:0 0 16px;display:grid;gap:10px}
+.facts div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}
+.facts dt{font-weight:700;font-size:14px;color:var(--mute);padding-top:1px}
+.facts dd{margin:0}
+.dtx .obs{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0 0 14px}
+.dtx .src{font-size:14px;color:var(--mute);margin:0 0 18px}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:12px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+html{scroll-padding-top:60px}
+@media(min-width:960px){.tops{grid-template-columns:repeat(4,minmax(0,1fr))}.front{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0}.lead{padding-right:36px}.rail{padding-left:32px;border-left:1px solid var(--line)}.agg{grid-template-columns:minmax(0,1fr) 300px;gap:44px}.side{position:sticky;top:70px;align-self:start}}
+@media(max-width:600px){.tops{gap:22px 16px}.top h3 button{font-size:19px}.top p.m{font-size:13px}.lead .acts .btn{padding:0 14px}.util .ub span{display:none}.util .ub{padding:0 12px}.logo{margin:14px 0 12px}.dateline{font-size:13px}.ev{grid-template-columns:minmax(0,1fr) auto}.ev .t{grid-column:1/-1;padding-top:0}.ev .t:empty{display:none}.tt{font-size:20px}.ev.p3 .tt{font-size:25px}dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0}.dtx{padding:18px 18px calc(22px + env(safe-area-inset-bottom))}.facts div{grid-template-columns:64px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ub.spin svg{animation:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="w">
+  <div class="util">
+    <span class="loc"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itapira e região</span>
+    <div class="ua">
+      <button class="ub" id="inst" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Instalar app</span></button>
+      <button class="ub" id="refresh" title="Baixar a versão mais recente da agenda"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span>Atualizar</span></button>
+      <button class="ub" data-view="salvos"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span>Salvos</span> <b id="nSav"></b></button>
+    </div>
+  </div>
+  <h1 class="logo"><a href="./">Agenda da Região</a></h1>
+  <div class="dateline"><span id="today"></span><span id="stat"></span><span id="upd">Carregando…</span></div>
+</header>
+
+<nav class="sec" aria-label="Seções"><div class="w">
+  <button data-view="tudo">Agenda completa</button>
+  <button data-view="hoje">Hoje</button>
+  <button data-view="fds">Fim de semana</button>
+  <button data-view="grandes">Grandes shows</button>
+  <button data-view="bares">Bares e música ao vivo</button>
+  <button data-view="festas">Natal e Réveillon</button>
+  <button data-view="cultura">Teatro e cultura</button>
+  <button data-view="novos">Novidades</button>
+</div></nav>
+
+<main>
+  <section class="front w" aria-label="Manchete">
+    <article class="lead" id="lead"><div class="pic"></div></article>
+    <aside class="rail" id="rail"></aside>
+  </section>
+  <section class="w"><div class="tops" id="tops"></div></section>
+  <section class="live" id="liveSec" hidden>
+    <div class="w">
+      <div class="sh"><h2>Ao vivo nos bares</h2><p>Música ao vivo nos bares, pubs e restaurantes da região.</p><button data-view="bares">Ver todos</button></div>
+      <div class="lrow" id="live"></div>
+    </div>
+  </section>
+  <section class="w ag" id="agenda">
+    <div class="agh"><h2 id="agT">Agenda completa</h2><span id="agN"></span></div>
+    <div class="tools">
+      <div class="chips" id="chips"></div>
+      <select class="sel" id="cid" aria-label="Cidade"></select>
+      <label class="srch"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar artista, bar, cidade…" aria-label="Buscar" autocomplete="off"></label>
+    </div>
+    <div class="agg"><div id="list"><p class="none">Carregando a agenda…</p></div><aside class="side" id="side"></aside></div>
+  </section>
+</main>
+
+<footer>
+  <div class="w fg">
+    <div><p class="lg">Agenda da Região</p><p>Shows, festas e eventos em Itapira, Mogi Mirim, Mogi Guaçu, no Circuito das Águas e em Campinas, dos grandes shows à música ao vivo no bar da esquina.</p></div>
+    <div><h3>Como se atualiza</h3><p>Duas vezes por dia, de manhã e no fim da tarde, uma busca automática percorre sites de prefeituras, jornais da região, sites de ingressos, agendas de bares e postagens públicas de redes sociais, e acrescenta o que encontrar. O botão Atualizar traz na hora o resultado da última busca.</p></div>
+    <div><h3>Use como app</h3><p>No Android ou no computador (Chrome ou Edge): toque em Instalar app ou no menu do navegador. No iPhone: abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p><p>Datas e preços mudam: confira no link do evento antes de sair. Distâncias aproximadas, por estrada, a partir de Itapira.</p></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-label="Detalhes do evento"><div class="dl" id="dlb"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KM={"Itapira":0,"Mogi Mirim":25,"Mogi Guaçu":30,"Lindóia":30,"Estiva Gerbi":35,"Águas de Lindóia":38,"Santo Antônio de Posse":40,"Serra Negra":45,"Amparo":45,"Monte Sião":45,"Conchal":45,"Espírito Santo do Pinhal":50,"Holambra":50,"Pedreira":55,"Artur Nogueira":55,"Jaguariúna":60,"Socorro":60,"Campinas":80,"Paulínia":80,"Limeira":80,"Valinhos":90};
+const CATS={show:'Show',festival:'Festival',bar:'Música ao vivo',reveillon:'Réveillon',festa:'Festa',natal:'Natal',cultura:'Cultura',esporte:'Esporte',gastronomia:'Gastronomia',feira:'Feira',infantil:'Infantil'};
+const PAL={show:['#d4241a','#ff8a3d','#fff4e8'],festival:['#d90f5a','#ffb000','#ffffff'],bar:['#151515','#ff5a36','#ffffff'],reveillon:['#121212','#e8c15a','#ffffff'],festa:['#ffcc2e','#141414','#141414'],natal:['#0c5733','#e23a2e','#fff6e0'],cultura:['#2340d6','#ff9bb3','#ffffff'],esporte:['#138a4a','#d9f2e1','#ffffff'],gastronomia:['#b5541c','#ffd28a','#ffffff'],feira:['#0f8f9c','#ffe066','#ffffff'],infantil:['#0f8f9c','#ffe066','#ffffff']};
+const VIEWS={tudo:'Agenda completa',hoje:'Hoje',fds:'Fim de semana',semana:'Próximos 7 dias',grandes:'Grandes shows',bares:'Bares e música ao vivo',festas:'Natal e Réveillon',cultura:'Teatro e cultura',novos:'Novidades da semana',salvos:'Seus salvos'};
+const WD=['dom','seg','ter','qua','qui','sex','sáb'],MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const IC={
+ cal:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+ pin:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ tag:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
+ star:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+ share:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
+ map:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>',
+ gcal:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13.5v5M9.5 16h5"/></svg>'};
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diff=s=>Math.round((pd(s)-today())/864e5);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fLong=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const longD=s=>fLong.format(pd(s));
+const fmt=s=>{const d=pd(s);return d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0')};
+const rel=s=>{const n=diff(s);return n<=0?'hoje':n===1?'amanhã':n<14?`em ${n} dias`:n<60?`em ${Math.round(n/7)} semanas`:`em ${Math.round(n/30)} meses`};
+const falta=s=>{const n=diff(s);return n<=0?'É hoje':n===1?'É amanhã':`Faltam ${n} dias`};
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const okUrl=u=>typeof u==='string'&&/^https:\/\//.test(u);
+const kmT=c=>c==='Itapira'?'aqui em Itapira':(KM[c]!=null?`≈${KM[c]} km de Itapira`:'');
+const multi=e=>!(Array.isArray(e.datas)&&e.datas.length)&&e.fim&&e.fim>e.data;
+const isNew=(e,n=3)=>typeof e.add==='string'&&e.add>=key(addD(today(),-n));
+const hr=e=>e.hora?String(e.hora):'';
+
+let DATA=null,EV=[],loading=false,lastFetch=0,deferred=null,pid=0;
+const S={view:'tudo',cid:'',q:''};
+const SAVED=new Set((()=>{try{return JSON.parse(localStorage.getItem('agenda-salvos'))||[]}catch(e){return[]}})());
+const saveS=()=>{try{localStorage.setItem('agenda-salvos',JSON.stringify([...SAVED]))}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)};
+
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)%2147483646+1}
+function poster(e,d){
+ const P=PAL[e.cat]||PAL.show,[c1,c2,c3]=P,W=640,H=400,id='h'+(++pid),x=pd(d);let s=hash(e.id),g='';
+ const r=()=>(s=s*16807%2147483647)/2147483647;
+ const cat=e.cat;
+ if(cat==='natal'){for(let i=0;i<5;i++){const cx=340+i*68+r()*24,h=150+r()*150,w=h*.6;for(let k=0;k<3;k++){const y=400-h*k*.27;g+=`<path d="M${cx-w/2+k*w*.13} ${y}L${cx} ${y-h*.5}L${cx+w/2-k*w*.13} ${y}Z" fill="${k%2?c2:'#1f7a4d'}"/>`}}for(let i=0;i<30;i++)g+=`<circle cx="${(300+r()*340).toFixed(1)}" cy="${(20+r()*260).toFixed(1)}" r="${(2+r()*4).toFixed(1)}" fill="#ffd84a"/>`}
+ else if(cat==='reveillon'){for(let b=0;b<4;b++){const cx=330+r()*280,cy=60+r()*210,R=55+r()*65;for(let i=0;i<24;i++){const a=i*Math.PI/12+r()*.1,r1=R*.2;g+=`<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+R*Math.cos(a)).toFixed(1)}" y2="${(cy+R*Math.sin(a)).toFixed(1)}" stroke="${i%3?c2:c3}" stroke-width="3.5" stroke-linecap="round"/>`}}for(let i=0;i<40;i++)g+=`<circle cx="${(260+r()*380).toFixed(1)}" cy="${(r()*400).toFixed(1)}" r="${(1+r()*2).toFixed(1)}" fill="${c3}" opacity=".8"/>`}
+ else if(cat==='festival'){const cx=W*.8,cy=H*.22;for(let i=0;i<30;i+=2){const a1=i*Math.PI/15,a2=(i+1)*Math.PI/15;g+=`<path d="M${cx} ${cy}L${(cx+900*Math.cos(a1)).toFixed(0)} ${(cy+900*Math.sin(a1)).toFixed(0)}L${(cx+900*Math.cos(a2)).toFixed(0)} ${(cy+900*Math.sin(a2)).toFixed(0)}Z" fill="${c2}" opacity=".55"/>`}g+=`<circle cx="${cx}" cy="${cy}" r="70" fill="${c2}"/>`}
+ else if(cat==='bar'){const cx=W*.78,cy=H*.46;g+=`<circle cx="${cx}" cy="${cy}" r="185" fill="${c2}"/>`;for(let i=1;i<6;i++)g+=`<circle cx="${cx}" cy="${cy}" r="${185+i*26}" fill="none" stroke="${c2}" stroke-width="3" opacity="${(.6-i*.1).toFixed(2)}"/>`;g+=`<rect x="${cx-22}" y="${cy-90}" width="44" height="96" rx="22" fill="#151515"/><path d="M${cx-48} ${cy-10}a48 48 0 0 0 96 0M${cx} ${cy+38}v46M${cx-34} ${cy+86}h68" fill="none" stroke="#151515" stroke-width="10" stroke-linecap="round"/>`}
+ else if(cat==='festa'||cat==='gastronomia'||cat==='feira'||cat==='infantil'){const cs=[c2,'#d4241a','#2340d6','#ffffff'];for(let i=0;i<70;i++){const xx=250+r()*390,yy=r()*400;g+=`<rect x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="${(8+r()*16).toFixed(0)}" height="${(4+r()*7).toFixed(0)}" fill="${cs[i%4]}" transform="rotate(${(r()*180).toFixed(0)} ${xx.toFixed(0)} ${yy.toFixed(0)})"/>`}}
+ else if(cat==='cultura'){for(let i=0;i<7;i++){const x0=330+i*46;g+=`<path d="M${x0} 0h46v${300+r()*60}q-23 ${30+r()*20} -46 0z" fill="${c2}" opacity="${i%2?.45:.7}"/>`}g+=`<ellipse cx="${W*.75}" cy="${H-20}" rx="190" ry="40" fill="${c3}" opacity=".25"/>`}
+ else if(cat==='esporte'){const cx=W*.75;g+=`<rect x="300" y="30" width="320" height="340" fill="none" stroke="${c2}" stroke-width="5" opacity=".7"/><line x1="${cx}" y1="30" x2="${cx}" y2="370" stroke="${c2}" stroke-width="5" opacity=".7"/><circle cx="${cx}" cy="200" r="70" fill="none" stroke="${c2}" stroke-width="5" opacity=".7"/>`}
+ else{const cx=W*.86,cy=H*.24;for(let i=11;i>0;i--)g+=`<circle cx="${cx}" cy="${cy}" r="${30+i*40}" fill="none" stroke="${c2}" stroke-width="17" opacity="${i%2?.55:.3}"/>`;g+=`<path d="M${cx} ${cy}L${W*.35} ${H}L${W*.55} ${H}Z" fill="${c3}" opacity=".1"/>`}
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><defs><pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="${c3}" opacity=".16"/></pattern></defs><rect width="${W}" height="${H}" fill="${c1}"/>${g}<rect width="${W}" height="${H}" fill="url(#${id})"/><text x="32" y="74" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="40" font-weight="600" fill="${c3}">${WD[x.getDay()]}, ${MO[x.getMonth()]}</text><text x="20" y="378" font-family="Newsreader,Georgia,serif" font-size="300" font-weight="800" letter-spacing="-14" fill="${c3}">${x.getDate()}</text></svg>`;
+}
+
+function occ(){
+ const t=key(today()),out=[],now=[];
+ for(const e of EV){
+  if(multi(e)&&e.data<=t&&e.fim>=t){now.push(e);continue}
+  const ds=Array.isArray(e.datas)&&e.datas.length?[...new Set([e.data,...e.datas.map(String)])].sort():[e.data];
+  for(const d of ds)if(d>=t)out.push({e,d});
+ }
+ out.sort((a,b)=>a.d.localeCompare(b.d)||(hr(a.e)||'99').localeCompare(hr(b.e)||'99')||(b.e.porte||1)-(a.e.porte||1));
+ now.sort((a,b)=>(b.porte||1)-(a.porte||1)||String(a.fim).localeCompare(String(b.fim)));
+ return{out,now};
+}
+function wknd(){const t=today(),w=t.getDay(),fri=w===0?addD(t,-2):w===6?addD(t,-1):addD(t,5-w);return{a:key(fri<t?t:fri),b:key(addD(fri,2))}}
+function inView(e,d){
+ switch(S.view){
+  case'hoje':return diff(d)<=0;
+  case'fds':{const w=wknd();return d>=w.a&&d<=w.b}
+  case'semana':return diff(d)<=7;
+  case'grandes':return(e.porte||1)>=3;
+  case'bares':return e.cat==='bar';
+  case'festas':return['natal','reveillon','festa'].includes(e.cat);
+  case'cultura':return e.cat==='cultura';
+  case'novos':return isNew(e,7);
+  case'salvos':return SAVED.has(e.id);
+  default:return true;
+ }
+}
+const passQ=e=>(!S.cid||e.cidade===S.cid)&&(!S.q||norm([e.titulo,e.local,e.cidade,e.obs,CATS[e.cat]].join(' ')).includes(norm(S.q)));
+const nextBig=(o,n,skip)=>{const seen=new Set(skip||[]),r=[];for(const x of o.out){if((x.e.porte||1)>=3&&!seen.has(x.e.id)){seen.add(x.e.id);r.push(x);if(r.length>=n)break}}return r};
+const kick=e=>`${CATS[e.cat]||'Evento'} em ${esc(e.cidade||'')}`;
+const when=(e,d)=>`${cap(longD(d))}${e.hora?', '+esc(e.hora):''}`;
+const where=e=>`${esc(e.local||'Local a confirmar')}, ${esc(e.cidade||'')}${kmT(e.cidade)?` <span style="color:var(--mute)">(${kmT(e.cidade)})</span>`:''}`;
+const open=(e,d)=>`data-open="${esc(e.id)}" data-d="${esc(d)}"`;
+
+function updText(){
+ const a=DATA&&new Date(DATA.atualizado);if(!a||isNaN(a))return '';
+ const n=Math.round((today()-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5),hm=String(a.getHours()).padStart(2,'0')+':'+String(a.getMinutes()).padStart(2,'0');
+ return n<=0?`Atualizada hoje às ${hm}`:n===1?`Atualizada ontem às ${hm}`:`Atualizada em ${a.getDate()}/${String(a.getMonth()+1).padStart(2,'0')}`;
+}
+function renderMast(o){
+ $('#today').textContent=cap(new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()));
+ const n=new Set(o.out.filter(x=>diff(x.d)<=60).map(x=>x.e.id)).size+o.now.length;
+ $('#stat').textContent=DATA?`${n} eventos nos próximos 60 dias`:'';
+ $('#upd').textContent=DATA?updText():(loading?'Carregando…':'');
+ const ns=EV.filter(e=>SAVED.has(e.id)).length;$('#nSav').textContent=ns||'';
+ $$('[data-view]').forEach(b=>{if(b.closest('nav'))b.setAttribute('aria-current',b.dataset.view===S.view)});
+}
+function renderLead(o){
+ const L=nextBig(o,1)[0]||o.out.find(x=>(x.e.porte||1)>=2)||o.out[0];
+ if(!L){$('#lead').innerHTML=DATA?'<p class="none">Nenhum evento marcado por enquanto.</p>':'<div class="pic"></div>';return null}
+ const{e,d}=L;
+ $('#lead').innerHTML=`<button class="pic" ${open(e,d)} aria-label="Ver detalhes de ${esc(e.titulo)}">${poster(e,d)}<span class="cd">${falta(d)}</span></button>
+ <p class="kick">${kick(e)}</p><h2><button class="hl" ${open(e,d)}>${esc(e.titulo)}</button></h2>${e.obs?`<p class="deck">${esc(e.obs)}</p>`:''}
+ <ul class="facts1"><li>${IC.cal}<span>${when(e,d)}</span></li><li>${IC.pin}<span>${where(e)}</span></li>${e.preco?`<li>${IC.tag}<span>${esc(e.preco)}</span></li>`:''}</ul>${acts(e,d,true)}`;
+ return e.id;
+}
+function acts(e,d,full){
+ const on=SAVED.has(e.id),tix=/ingress|sympla|eventim|ticket|bilhet|q2|bileto|agoraingressos|feverup|blueticket|guiche/i.test(e.link||'');
+ return `<div class="acts">${okUrl(e.link)?`<a class="btn pri" href="${esc(e.link)}" target="_blank" rel="noopener">${tix?'Ingressos':'Ver anúncio'}</a>`:''}${full?`<button class="btn" ${open(e,d)}>Detalhes</button>`:''}<button class="btn ic${on?' on':''}" data-save="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Tirar dos salvos':'Salvar'}" title="${on?'Salvo':'Salvar'}">${IC.star}</button><button class="btn ic" data-share="${esc(e.id)}" data-d="${esc(d)}" aria-label="Compartilhar" title="Compartilhar">${IC.share}</button></div>`;
+}
+function renderRail(o,skip){
+ const soon=o.out.filter(x=>diff(x.d)<=1);
+ const list=(soon.length?soon:o.out.slice(0,6)).slice(0,8);
+ const ri=x=>`<button class="ri" ${open(x.e,x.d)}><span class="t">${x.e.hora?esc(x.e.hora):(diff(x.d)<=1?rel(x.d):fmt(x.d))}</span><span><h4>${esc(x.e.titulo)}</h4><p>${esc(x.e.local?x.e.local+', ':'')}${esc(x.e.cidade||'')}${soon.length&&diff(x.d)===1?' · amanhã':''}</p></span></button>`;
+ const nw=[],seen=new Set();for(const x of o.out){if(isNew(x.e,7)&&!seen.has(x.e.id)){seen.add(x.e.id);nw.push(x)}}
+ nw.sort((a,b)=>String(b.e.add).localeCompare(String(a.e.add))||(b.e.porte||1)-(a.e.porte||1));
+ $('#rail').innerHTML=DATA?`<section><h3>${soon.length?'Hoje e amanhã':'Nos próximos dias'}</h3>${list.length?list.map(ri).join(''):'<p class="empty">Nada marcado.</p>'}</section>${nw.length?`<section><h3>Chegou na agenda</h3>${nw.slice(0,5).map(x=>`<button class="ri" ${open(x.e,x.d)}><span class="t">${fmt(x.d)}</span><span><h4>${esc(x.e.titulo)}</h4><p>${esc(x.e.cidade||'')}</p></span></button>`).join('')}</section>`:''}`:'';
+}
+function renderTops(o,leadId){
+ const t=nextBig(o,4,leadId?[leadId]:[]);
+ if(t.length<4){const seen=new Set([leadId,...t.map(x=>x.e.id)]);for(const x of o.out){if((x.e.porte||1)===2&&!seen.has(x.e.id)){seen.add(x.e.id);t.push(x);if(t.length>=4)break}}}
+ $('#tops').innerHTML=t.map(({e,d})=>`<article class="top"><button class="pic" ${open(e,d)} aria-label="Ver detalhes de ${esc(e.titulo)}">${poster(e,d)}</button><p class="kick">${kick(e)}</p><h3><button ${open(e,d)}>${esc(e.titulo)}</button></h3><p class="m">${cap(longD(d))}${e.hora?', '+esc(e.hora):''} · ${rel(d)}</p></article>`).join('');
+}
+function renderLive(o){
+ const l=o.out.filter(x=>x.e.cat==='bar').slice(0,14);
+ $('#liveSec').hidden=!l.length;
+ $('#live').innerHTML=l.map(({e,d})=>`<button class="lc" ${open(e,d)}><span class="when">${cap(WD[pd(d).getDay()])} ${fmt(d)}${e.hora?' · '+esc(e.hora):''}</span><h3>${esc(e.titulo)}</h3><p>${esc(e.local||'')}${e.local?', ':''}${esc(e.cidade||'')}</p></button>`).join('');
+}
+function renderAgenda(o){
+ $('#agT').textContent=VIEWS[S.view]||VIEWS.tudo;
+ $('#chips').innerHTML=['tudo','hoje','fds','semana','grandes','bares','festas','cultura','novos','salvos'].map(v=>`<button class="chip" data-view="${v}" aria-pressed="${S.view===v}">${v==='tudo'?'Tudo':v==='novos'?'Novidades':v==='salvos'?'Salvos':VIEWS[v]}</button>`).join('');
+ const cs=[...new Set([...o.out.map(x=>x.e.cidade),...o.now.map(e=>e.cidade),S.cid].filter(Boolean))].sort((a,b)=>(KM[a]??999)-(KM[b]??999)||a.localeCompare(b));
+ $('#cid').innerHTML=`<option value="">Todas as cidades</option>`+cs.map(c=>`<option value="${esc(c)}"${c===S.cid?' selected':''}>${esc(c)}${KM[c]?` (${KM[c]} km)`:''}</option>`).join('');
+ const rows=o.out.filter(x=>inView(x.e,x.d)&&passQ(x.e));
+ let seenNovos=new Set(),list=rows;
+ if(S.view==='novos'||S.view==='salvos')list=rows.filter(x=>!seenNovos.has(x.e.id)&&seenNovos.add(x.e.id));
+ const nU=new Set(list.map(x=>x.e.id)).size;$('#agN').textContent=DATA?`${nU} ${nU===1?'evento':'eventos'}`:'';
+ const g=[];for(const x of list){const l=g[g.length-1];if(l&&l.d===x.d)l.items.push(x);else g.push({d:x.d,items:[x]})}
+ let html='';
+ if(!DATA)html='<p class="none">Carregando a agenda…</p>';
+ else if(!g.length)html=`<div class="none"><p>${S.view==='salvos'?'Toque na estrela de um evento para guardar aqui. Os salvos ficam neste aparelho.':S.view==='hoje'?'Nada marcado para hoje com esses filtros.':'Nada encontrado com esses filtros.'}</p><button class="btn" data-reset>Ver a agenda completa</button></div>`;
+ else html=g.map(gr=>`<section class="day"><h3>${cap(longD(gr.d))}<small>${rel(gr.d)}</small></h3>${gr.items.map(row).join('')}</section>`).join('');
+ $('#list').innerHTML=html;
+ const seas=o.now.filter(e=>passQ(e)&&(S.view==='tudo'||S.view==='festas'||S.view==='hoje'||S.view==='fds'||S.view==='semana'||(S.view==='salvos'&&SAVED.has(e.id))));
+ $('#side').innerHTML=seas.length?`<h3>Em cartaz o mês todo</h3>${seas.map(e=>`<div class="sc"><button ${open(e,key(today()))}>${esc(e.titulo)}</button><p>${esc(e.cidade||'')}, até ${fmt(e.fim)}${e.preco?' · '+esc(e.preco):''}</p></div>`).join('')}`:'';
+}
+function row({e,d}){
+ const on=SAVED.has(e.id),p=e.porte||1;
+ const tg=[p>=3?'<span class="tg big">Grande</span>':'',isNew(e)?'<span class="tg new">Novo</span>':'',e.preco&&/gr[aá]t/i.test(e.preco)?'<span class="tg free">Grátis</span>':(e.preco?`<span class="tg">${esc(e.preco)}</span>`:''),e.confirmado===false?'<span class="tg warn">a confirmar</span>':''].join('');
+ return `<article class="ev p${p}"><div class="t">${esc(e.hora||'')}</div><div><p class="k">${kick(e)}${kmT(e.cidade)&&e.cidade!=='Itapira'?` · ${KM[e.cidade]} km`:''}</p><button class="tt" ${open(e,d)}>${esc(e.titulo)}</button><p class="pl">${esc(e.local||'Local a confirmar')}</p>${tg?`<p class="tags">${tg}</p>`:''}</div><button class="sv${on?' on':''}" data-save="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Tirar dos salvos':'Salvar'}">${IC.star}</button></article>`;
+}
+function render(){const o=occ();renderMast(o);const L=renderLead(o);renderRail(o);renderTops(o,L);renderLive(o);renderAgenda(o)}
+
+function gcal(e,d){
+ const z=s=>s.replace(/-/g,''),p2=n=>String(n).padStart(2,'0'),h=/^(\d{1,2})(?::|h)?(\d{2})?/.exec(e.hora||'');let dates;
+ if(h){const st=pd(d);st.setHours(+h[1],+(h[2]||0));const en=new Date(st);en.setHours(en.getHours()+3);const f=x=>z(key(x))+'T'+p2(x.getHours())+p2(x.getMinutes())+'00';dates=f(st)+'/'+f(en)}
+ else dates=z(d)+'/'+z(key(addD(pd(multi(e)?e.fim:d),1)));
+ return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:String(e.titulo||'Evento'),dates,ctz:'America/Sao_Paulo',location:[e.local,e.cidade].filter(Boolean).join(', '),details:[e.obs,okUrl(e.link)?e.link:'','Agenda da Região: '+location.href.split('#')[0]].filter(Boolean).join('\n')});
+}
+const maps=e=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([e.local,e.cidade,e.cidade==='Monte Sião'?'MG':'SP'].filter(Boolean).join(', '));
+const shareText=(e,d)=>`${e.titulo}\n${cap(longD(d))}${e.hora?' às '+e.hora:''}\n${e.local?e.local+', ':''}${e.cidade}${okUrl(e.link)?'\n'+e.link:''}`;
+async function share(e,d){
+ const url=location.href.split('#')[0],text=shareText(e,d);
+ if(navigator.share){try{await navigator.share({title:e.titulo,text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
+ window.open('https://wa.me/?text='+encodeURIComponent(text+'\n\nVi na Agenda da Região: '+url),'_blank','noopener');
+}
+function detail(e,d){
+ const on=SAVED.has(e.id),dd=multi(e)?`${cap(longD(e.data))} a ${longD(e.fim)}`:when(e,d)+(diff(d)>=0?` <span style="color:var(--red);font-weight:700">· ${rel(d)}</span>`:'');
+ const extra=Array.isArray(e.datas)&&e.datas.length?`<div><dt>Datas</dt><dd>${[e.data,...e.datas].map(fmt).join(', ')}</dd></div>`:'';
+ const tix=/ingress|sympla|eventim|ticket|bilhet|q2|bileto|agoraingressos|feverup|blueticket|guiche/i.test(e.link||'');
+ $('#dlb').innerHTML=`<button class="x" data-close aria-label="Fechar">×</button><div class="pic">${poster(e,d)}</div><div class="dtx"><p class="kick">${kick(e)}${(e.porte||1)>=3?' · grande evento':''}</p><h2>${esc(e.titulo)}</h2>
+ <dl class="facts"><div><dt>Quando</dt><dd>${dd}</dd></div>${extra}<div><dt>Onde</dt><dd>${where(e)}</dd></div>${e.preco?`<div><dt>Preço</dt><dd>${esc(e.preco)}</dd></div>`:''}</dl>
+ ${e.obs?`<p class="obs">${esc(e.obs)}</p>`:''}<p class="src">${e.confirmado===false?'Informação ainda não confirmada. ':''}${e.fonte?'Fonte: '+esc(e.fonte)+'. ':''}Confira no anúncio antes de sair.</p>
+ <div class="acts">${okUrl(e.link)?`<a class="btn pri" href="${esc(e.link)}" target="_blank" rel="noopener">${tix?'Comprar ingresso':'Ver anúncio'}</a>`:''}<a class="btn" href="${esc(maps(e))}" target="_blank" rel="noopener">${IC.map}Como chegar</a><a class="btn" href="${esc(gcal(e,d))}" target="_blank" rel="noopener">${IC.gcal}Pôr na agenda</a><button class="btn${on?' on':''}" data-save="${esc(e.id)}" aria-pressed="${on}">${IC.star}${on?'Salvo':'Salvar'}</button><button class="btn" data-share="${esc(e.id)}" data-d="${esc(d)}">${IC.share}Compartilhar</button></div></div>`;
+ const dl=$('#dlg');if(!dl.open){try{dl.showModal()}catch(err){dl.setAttribute('open','')}}
+ $('#dlb').scrollTop=0;
+}
+const byId=id=>EV.find(e=>e.id===id);
+function toggleSave(id){
+ const on=SAVED.has(id);if(on)SAVED.delete(id);else SAVED.add(id);saveS();
+ toast(on?'Tirado dos salvos.':'Salvo. Veja em Salvos, no topo.');
+ render();const dl=$('#dlg');if(dl.open){const b=$('#dlb [data-save]');if(b){const n=SAVED.has(id);b.classList.toggle('on',n);b.setAttribute('aria-pressed',n);b.innerHTML=IC.star+(n?'Salvo':'Salvar')}}
+}
+function setView(v,scroll){S.view=VIEWS[v]?v:'tudo';render();if(scroll){const a=$('#agenda');a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-open],[data-save],[data-share],[data-view],[data-close],[data-reset]');
+ if(!t){if(ev.target===$('#dlg'))$('#dlg').close();return}
+ const d=t.dataset;
+ if(d.save){toggleSave(d.save);return}
+ if(d.share){const e=byId(d.share);if(e)share(e,d.d);return}
+ if(d.open){const e=byId(d.open);if(e)detail(e,d.d);return}
+ if(d.close!==undefined){$('#dlg').close();return}
+ if(d.reset!==undefined){S.cid='';S.q='';$('#q').value='';setView('tudo',false);return}
+ if(d.view){const fromList=!!t.closest('#chips');if($('#dlg').open)$('#dlg').close();setView(d.view,!fromList)}
+});
+$('#cid').addEventListener('change',e=>{S.cid=e.target.value;render()});
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();render()},150)});
+
+async function load(manual){
+ if(loading)return;loading=true;$('#refresh').classList.add('spin');
+ const before=new Set(EV.map(e=>e.id)),had=!!DATA;
+ try{
+  const r=await fetch('eventos.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const j=await r.json();
+  DATA=j;EV=(Array.isArray(j.eventos)?j.eventos:[]).filter(e=>e&&typeof e.id==='string'&&typeof e.data==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.data));
+  lastFetch=Date.now();try{localStorage.setItem('agenda-cache',JSON.stringify(j))}catch(e){}
+  if(manual){const nn=had?EV.filter(e=>!before.has(e.id)).length:0;toast(nn?`${nn} ${nn>1?'eventos novos':'evento novo'} na agenda.`:`Tudo em dia. ${updText()}.`)}
+ }catch(err){
+  if(!DATA){try{const c=JSON.parse(localStorage.getItem('agenda-cache'));if(c&&Array.isArray(c.eventos)){DATA=c;EV=c.eventos}}catch(e){}}
+  if(manual||!DATA)toast(DATA?'Sem conexão: mostrando a última versão salva.':'Não consegui carregar a agenda. Tente Atualizar.');
+ }finally{loading=false;$('#refresh').classList.remove('spin');render()}
+}
+$('#refresh').addEventListener('click',()=>load(true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastFetch>30*60e3)load(false)});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#inst').hidden=false});
+$('#inst').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#inst').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+try{const c=JSON.parse(localStorage.getItem('agenda-cache'));if(c&&Array.isArray(c.eventos)){DATA=c;EV=c.eventos}}catch(e){}
+render();load(false);
+}
+</script>
+</body>
+</html>
